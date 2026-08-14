@@ -2,7 +2,6 @@ use serde::{Deserialize, Serialize};
 use sysinfo::System;
 use serde_json;
 
-
 #[derive(Serialize, Deserialize, Debug)]
 pub struct SystemTelemetry {
     pub hostname: String,
@@ -15,7 +14,7 @@ pub struct SystemTelemetry {
 impl SystemTelemetry {
     pub fn collect() -> Self {
         let sys = System::new_all();
-    
+
         Self {
             hostname: System::host_name()
                 .unwrap_or_else(|| "Undefined".to_string()),
@@ -28,7 +27,7 @@ impl SystemTelemetry {
     }
 
     pub fn to_json(&self) -> String {
-        serde_json::to_string(self)
+        serde_json::to_string_pretty(self)
             .expect("SystemTelemetry содержит только базовые типы и всегда сериализуется")
     }
 }
