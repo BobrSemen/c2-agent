@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 use sysinfo::System;
 use serde_json;
 
-#[derive(Serialize, Deserialize, Debug)]
+#[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct SystemTelemetry {
     pub hostname: String,
     pub os_name: String,
