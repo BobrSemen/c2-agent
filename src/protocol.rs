@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 use crate::commands::CommandOutput;
 use crate::system_telemetry::SystemTelemetry;
 
-#[derive(Deserialize, Serialize, Debug)]
+#[derive(Deserialize, Serialize, Debug, Clone)]
 #[serde(tag = "type", content = "payload")]
 pub enum Command {
     Ping,

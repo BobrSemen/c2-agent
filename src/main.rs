@@ -43,8 +43,6 @@ async fn main() {
                     .send()
                     .await;
             }
-        } else {
-            println!("Не удалось установить соединение с сервером");
         }
 
         tokio::time::sleep(std::time::Duration::from_secs(5)).await;
